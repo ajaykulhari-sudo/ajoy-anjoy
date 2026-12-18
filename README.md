@@ -6,20 +6,21 @@ Check Post, Saputara, Gujarat 394720.
 Static HTML/CSS/JS. No build step, no framework, no dependencies. Open
 `index.html` in a browser and it runs.
 
-Built from the [`kachnar`](https://github.com/ajaykulhari-sudo/kachnar) site
-(DigiStay template-1, the boutique/heritage design), re-themed and rewritten for
-this property.
+First built from the [`kachnar`](https://github.com/ajaykulhari-sudo/kachnar)
+site (DigiStay template-1), then redesigned from scratch on 2026-12-18 as a
+minimal, editorial boutique-hotel site — modelled on the patterns premium
+properties use (Aman, Design Hotels members), not on template-1. See **Design**.
 
 ## Structure
 
 ```
-├── index.html          Home — hero, booking bar, rooms, pool & zip line, essentials, location
-├── rooms.html          Super Deluxe, Standard, Deluxe, Suite and Family, with specs and amenities
-├── facilities.html     "The Resort" — pool, adventure, restaurant, lawns & events, arrival, 24×7 + house rules
-├── gallery.html        Photographs, grouped by area and room type
-├── contact.html        Enquiry form, phone, WhatsApp, email, address, map
-├── styles.css          Design system + all page styles
-├── script.js           Nav, booking-engine deep link, enquiry form, WhatsApp + Book Now buttons
+├── index.html          Home — full-bleed hero + booking bar, intro, facts, room carousel, pool/adventure/dining, gallery mosaic, getting here
+├── rooms.html          Suite, Deluxe, Super Deluxe, Family, Standard — sticky specs beside each room's photos
+├── resort.html         Pool, adventure, restaurant, lawns, arrival, the full amenity list, house rules
+├── gallery.html        Filterable photo wall with a full-screen lightbox
+├── contact.html        Contact lines, enquiry form, map
+├── styles.css          The design system and every page style
+├── script.js           Header, full-screen menu, booking deep link, carousel, scroll reveals, gallery, enquiry, WhatsApp
 └── images/             32 photographs of the property + the logo
 ```
 
@@ -48,9 +49,11 @@ All of this lives in the `BOOKING` object at the top of `script.js`. The date
 form on the homepage builds a full deep link; the `Book Now` buttons on every
 page carry `data-book` and are pointed at the short code at runtime.
 
-Two floating buttons sit on every page: **WhatsApp** (+91 94095 00041, the
+Booking is reachable from the header **Book** button on every page and the
+hero booking bar on the homepage. On phones the header button gives way to a
+fixed **Book your stay** bar. A small **WhatsApp** button (+91 94095 00041, the
 property's public number — the booking engine has its WhatsApp contact button
-switched on) and **Book Now**.
+switched on) sits bottom-right.
 
 ## Content provenance
 
@@ -121,14 +124,29 @@ Or upload the folder to S3 + CloudFront, Cloudflare Pages, or GitHub Pages.
 
 ## Design
 
-Inherited from template-1: Fraunces (headings) + Inter (body), 1280px
-container, breakpoints at 980px and 580px. Below 580px the nav wordmark drops
-"Hill Resort" so the menu button stays on one line.
+A quiet, editorial system in the manner of premium boutique hotel sites.
+What it borrows from them, and what it drops from template-1:
 
-The palette is drawn from the property's logo — forest green
-(`--accent: #2A5A3C`, `--accent-dark: #1C3F2A`) and gold
-(`--brass: #B8924A`) — on warm ivory (`--bg: #F6F1E7`). Tokens are at the top
-of `styles.css`.
+- **Photography first.** Full-bleed hero with a slow settle-in zoom, a
+  full-bleed band, large crops. No icon tiles, no cards with shadows.
+- **Two typefaces, used with restraint.** Instrument Serif for statements and
+  room names; Manrope for everything else. Small tracked uppercase labels
+  carry the structure.
+- **One accent.** Bone paper (`--paper: #F2EEE7`), charcoal ink
+  (`--ink: #1E201D`), moss from the logo (`--moss: #2F4A3A`) for hover, and a
+  touch of the logo's gold (`--gold: #B8924A`) on the roman numerals.
+- **A centred wordmark and a full-screen menu** instead of a row of nav links;
+  the only always-visible action is **Book**.
+- **Hairlines, not boxes.** Facts, specs, lists and the house rules are set
+  between 1px rules.
+- **Motion is quiet** — fades on scroll, a slow zoom on hover — and switches off
+  for `prefers-reduced-motion`.
+
+Photo choices: the hero is the valley aerial; the two shots with water tanks on
+a roof (`hero-cottages-hills.jpg`) are kept out of the hero and the band and
+appear only in the gallery.
+
+Breakpoints at 1080px, 860px and 600px. Tokens are at the top of `styles.css`.
 
 ## Credits
 
